@@ -38,4 +38,4 @@ Core logic lives in src/core (scanner, checker, suggester) with no DOM/UI import
 - [x] 9. Add Obsidian export: `docpilot export-obsidian <vault>` writes a freshness note; test with temp vault
 - [x] 10. Add watch mode and git pre-commit hook script; test hook runs scan
 - [x] 11. Add plugin entry point: export core as a library (package.json exports), add example Obsidian plugin skeleton
-- [ ] 12. Write README: install, run CLI/web, how to apply fixes, how to wrap as plugin, CI usage
+- [x] 12. Write README: install, run CLI/web, how to apply fixes, how to wrap as plugin, CI usage
