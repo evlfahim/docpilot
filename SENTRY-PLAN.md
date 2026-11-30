@@ -29,7 +29,7 @@ Core logic lives in src/core (scanner, checker, suggester) with no DOM/UI import
 ## Steps
 - [x] 1. Scaffold npm project: package.json, tsconfig, vitest, esbuild; `npm test` runs green with a smoke test
 - [x] 2. Implement src/core/scanner.ts: walk repo, extract claims (commands, symbols, versions, snippets) from README/docs; add unit tests with fixture repo
-- [ ] 3. Implement src/core/checker.ts: verify symbols exist in code, commands parse, versions match package.json; unit tests
+- [x] 3. Implement src/core/checker.ts: verify symbols exist in code, commands parse, versions match package.json; unit tests
 - [ ] 4. Implement src/core/suggester.ts: generate one-click fix suggestions with diffs; unit tests
 - [ ] 5. Implement src/core/report.ts: render Markdown + JSON report; unit tests
 - [ ] 6. Build CLI (src/cli.ts): `docpilot scan <path>` prints report, `--json`, `--fix` applies suggestions; integration test on fixture repo
