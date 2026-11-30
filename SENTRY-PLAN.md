@@ -32,7 +32,7 @@ Core logic lives in src/core (scanner, checker, suggester) with no DOM/UI import
 - [x] 3. Implement src/core/checker.ts: verify symbols exist in code, commands parse, versions match package.json; unit tests
 - [x] 4. Implement src/core/suggester.ts: generate one-click fix suggestions with diffs; unit tests
 - [x] 5. Implement src/core/report.ts: render Markdown + JSON report; unit tests
-- [ ] 6. Build CLI (src/cli.ts): `docpilot scan <path>` prints report, `--json`, `--fix` applies suggestions; integration test on fixture repo
+- [x] 6. Build CLI (src/cli.ts): `docpilot scan <path>` prints report, `--json`, `--fix` applies suggestions; integration test on fixture repo
 - [ ] 7. Add exit codes and CI mode (`--fail-on-stale`); test with fixture repo
 - [ ] 8. Build local web UI (src/web.ts): node:http server serving a single-page report with apply/dismiss buttons; smoke test with fetch
 - [ ] 9. Add Obsidian export: `docpilot export-obsidian <vault>` writes a freshness note; test with temp vault
