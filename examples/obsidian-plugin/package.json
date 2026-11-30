@@ -1,0 +1,15 @@
+{
+  "name": "docpilot-obsidian-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example Obsidian plugin skeleton for DocPilot",
+  "type": "module",
+  "main": "main.js",
+  "dependencies": {
+    "docpilot": "^0.1.0"
+  },
+  "devDependencies": {
+    "obsidian": "^1.5.0",
+    "typescript": "^7.0.2"
+  }
+}

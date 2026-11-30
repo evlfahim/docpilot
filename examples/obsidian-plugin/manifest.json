@@ -1,0 +1,8 @@
+{
+  "id": "docpilot",
+  "name": "DocPilot",
+  "version": "0.1.0",
+  "description": "Local-first docs freshness: flags stale claims in your vault docs and proposes one-click fixes.",
+  "author": "DocPilot",
+  "isDesktopOnly": true
+}
