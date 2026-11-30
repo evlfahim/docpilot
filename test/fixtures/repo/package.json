@@ -1,0 +1,5 @@
+{
+  "name": "fixture-app",
+  "version": "1.4.2",
+  "scripts": { "test": "vitest run" }
+}
