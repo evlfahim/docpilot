@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { Command } from 'commander';
 import fs from 'node:fs';
 import { VERSION, scanRepo, checkClaims, suggest, buildReport, toJson, toMarkdown, applySuggestion, exportObsidian } from './core/index.js';
@@ -74,6 +73,32 @@ program
     const { startWebServer } = await import('./web.js');
     const { port } = await startWebServer(path, Number(opts.port ?? 4173));
     console.log(`DocPilot web UI → http://127.0.0.1:${port}/?path=${encodeURIComponent(path)}`);
+  });
+
+program
+  .command('watch')
+  .description('Watch a repo and re-scan on changes')
+  .argument('<path>', 'repo path to watch')
+  .option('--interval <ms>', 'poll interval in ms', '500')
+  .action(async (path: string, opts: { interval?: string }) => {
+    if (!fs.existsSync(path)) {
+      console.error(`Error: path does not exist: ${path}`);
+      process.exit(2);
+    }
+    const { watchRepo, scanRepo, checkClaims, suggest, buildReport, toMarkdown } = await import('./core/index.js');
+    const run = async (changed: string[]) => {
+      const scan = await scanRepo(path);
+      const result = await checkClaims(scan);
+      const suggestions = await suggest(result);
+      const report = buildReport(result, suggestions);
+      console.log(`\n[${new Date().toISOString()}] changed: ${changed.join(', ')}`);
+      console.log(`  claims: ${report.summary.total}  ok: ${report.summary.ok}  stale: ${report.summary.stale}  unknown: ${report.summary.unknown}`);
+    };
+    console.log(`Watching ${path} (Ctrl+C to stop)...`);
+    await run(['initial']);
+    await watchRepo(path, { intervalMs: Number(opts.interval ?? 500), onChange: run });
+    // keep process alive
+    await new Promise(() => {});
   });
 
 program.parseAsync(process.argv).catch((err) => {

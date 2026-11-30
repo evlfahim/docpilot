@@ -20,7 +20,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.js --banner:js='#!/usr/bin/env node' && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && esbuild src/cli.ts --bundle --platform=node --format=esm --packages=bundle --outfile=dist/cli.js --banner:js='#!/usr/bin/env node'",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

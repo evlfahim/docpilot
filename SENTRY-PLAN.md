@@ -36,6 +36,6 @@ Core logic lives in src/core (scanner, checker, suggester) with no DOM/UI import
 - [x] 7. Add exit codes and CI mode (`--fail-on-stale`); test with fixture repo
 - [x] 8. Build local web UI (src/web.ts): node:http server serving a single-page report with apply/dismiss buttons; smoke test with fetch
 - [x] 9. Add Obsidian export: `docpilot export-obsidian <vault>` writes a freshness note; test with temp vault
-- [ ] 10. Add watch mode and git pre-commit hook script; test hook runs scan
+- [x] 10. Add watch mode and git pre-commit hook script; test hook runs scan
 - [ ] 11. Add plugin entry point: export core as a library (package.json exports), add example Obsidian plugin skeleton
 - [ ] 12. Write README: install, run CLI/web, how to apply fixes, how to wrap as plugin, CI usage
