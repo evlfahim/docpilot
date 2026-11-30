@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
+import fs from 'node:fs';
 import { VERSION, scanRepo, checkClaims, suggest, buildReport, toJson, toMarkdown, applySuggestion } from './core/index.js';
 
 const program = new Command();
@@ -14,7 +15,12 @@ program
   .argument('<path>', 'repo path to scan')
   .option('--json', 'output JSON instead of Markdown')
   .option('--fix', 'apply suggested fixes in place')
-  .action(async (path: string, opts: { json?: boolean; fix?: boolean }) => {
+  .option('--fail-on-stale', 'exit with code 1 if any claims are stale (CI mode)')
+  .action(async (path: string, opts: { json?: boolean; fix?: boolean; failOnStale?: boolean }) => {
+    if (!fs.existsSync(path)) {
+      console.error(`Error: path does not exist: ${path}`);
+      process.exit(2);
+    }
     const scan = await scanRepo(path);
     const result = await checkClaims(scan);
     const suggestions = await suggest(result);
@@ -30,9 +36,12 @@ program
         console.log(`\nApplied ${suggestions.length} suggestion(s).`);
       }
     }
+    if (opts.failOnStale && report.summary.stale > 0) {
+      process.exitCode = 1;
+    }
   });
 
 program.parseAsync(process.argv).catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
-  process.exit(1);
+  process.exit(2);
 });

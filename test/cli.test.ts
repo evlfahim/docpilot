@@ -39,3 +39,27 @@ describe('cli', () => {
     }
   });
 });
+
+describe('cli exit codes', () => {
+  it('--fail-on-stale exits 1 when stale claims exist', async () => {
+    await expect(run('node', [cli, 'scan', fixture, '--fail-on-stale'])).rejects.toMatchObject({ code: 1 });
+  });
+
+  it('--fail-on-stale exits 0 when no stale claims', async () => {
+    const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'docpilot-clean-'));
+    try {
+      await fs.mkdir(path.join(tmp, 'docs'), { recursive: true });
+      await fs.writeFile(path.join(tmp, 'package.json'), JSON.stringify({ name: 'ok', version: '1.0.0', scripts: { test: 'true' } }));
+      await fs.writeFile(path.join(tmp, 'README.md'), '# OK\n\nRun `npm test`.\n');
+      await fs.writeFile(path.join(tmp, 'src.ts'), 'export const x = 1;\n');
+      const { stdout } = await run('node', [cli, 'scan', tmp, '--fail-on-stale']);
+      expect(stdout).toContain('# DocPilot');
+    } finally {
+      await fs.rm(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('exits 2 on error (missing path)', async () => {
+    await expect(run('node', [cli, 'scan', '/nonexistent-path-xyz'])).rejects.toMatchObject({ code: 2 });
+  });
+});
