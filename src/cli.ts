@@ -41,6 +41,17 @@ program
     }
   });
 
+program
+  .command('web')
+  .description('Serve a local web UI for a repo')
+  .argument('<path>', 'repo path to scan')
+  .option('--port <n>', 'port to listen on', '4173')
+  .action(async (path: string, opts: { port?: string }) => {
+    const { startWebServer } = await import('./web.js');
+    const { port } = await startWebServer(path, Number(opts.port ?? 4173));
+    console.log(`DocPilot web UI → http://127.0.0.1:${port}/?path=${encodeURIComponent(path)}`);
+  });
+
 program.parseAsync(process.argv).catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exit(2);
