@@ -27,7 +27,7 @@ TypeScript on Node (commander CLI + tiny local web UI via node:http, zero requir
 Core logic lives in src/core (scanner, checker, suggester) with no DOM/UI imports; wrap as an Obsidian plugin by importing the core and rendering a sidebar panel, or as a VS Code extension by calling the same API from a command
 
 ## Steps
-- [ ] 1. Scaffold npm project: package.json, tsconfig, vitest, esbuild; `npm test` runs green with a smoke test
+- [x] 1. Scaffold npm project: package.json, tsconfig, vitest, esbuild; `npm test` runs green with a smoke test
 - [ ] 2. Implement src/core/scanner.ts: walk repo, extract claims (commands, symbols, versions, snippets) from README/docs; add unit tests with fixture repo
 - [ ] 3. Implement src/core/checker.ts: verify symbols exist in code, commands parse, versions match package.json; unit tests
 - [ ] 4. Implement src/core/suggester.ts: generate one-click fix suggestions with diffs; unit tests
