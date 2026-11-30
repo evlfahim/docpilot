@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
 import fs from 'node:fs';
-import { VERSION, scanRepo, checkClaims, suggest, buildReport, toJson, toMarkdown, applySuggestion } from './core/index.js';
+import { VERSION, scanRepo, checkClaims, suggest, buildReport, toJson, toMarkdown, applySuggestion, exportObsidian } from './core/index.js';
 
 const program = new Command();
 program
@@ -39,6 +39,30 @@ program
     if (opts.failOnStale && report.summary.stale > 0) {
       process.exitCode = 1;
     }
+  });
+
+program
+  .command('export-obsidian')
+  .description('Export a freshness note into an Obsidian vault')
+  .argument('<vault>', 'path to Obsidian vault')
+  .option('--repo <path>', 'repo to scan (defaults to current directory)', '.')
+  .option('--note <name>', 'note filename', 'DocPilot Freshness.md')
+  .action(async (vault: string, opts: { repo?: string; note?: string }) => {
+    const repo = opts.repo ?? '.';
+    if (!fs.existsSync(repo)) {
+      console.error(`Error: repo path does not exist: ${repo}`);
+      process.exit(2);
+    }
+    if (!fs.existsSync(vault)) {
+      console.error(`Error: vault path does not exist: ${vault}`);
+      process.exit(2);
+    }
+    const scan = await scanRepo(repo);
+    const result = await checkClaims(scan);
+    const suggestions = await suggest(result);
+    const report = buildReport(result, suggestions);
+    const { notePath } = await exportObsidian(vault, report, opts.note);
+    console.log(`Wrote freshness note: ${notePath}`);
   });
 
 program
